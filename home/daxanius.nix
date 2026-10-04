@@ -62,10 +62,10 @@
 
     # The nvidia driver crashes when handed a direct scanout
     # causing a visual freeze and then an eventual reset
-    debug = {
-      disable-direct-scanout = [ ];
-      honor-xdg-activation-with-invalid-serial = [ ];
-    };
+    # debug = {
+    #  disable-direct-scanout = [ ];
+    #  honor-xdg-activation-with-invalid-serial = [ ];
+    #};
 
     outputs."Microstep MSI G27C6 0x0000019A" = {
       mode = {
@@ -73,6 +73,7 @@
         height = 1080;
         refresh = 143.998;
       };
+      variable-refresh-rate = "on-demand";
     };
     
     input.focus-follows-mouse = {
@@ -132,7 +133,7 @@
       "Mod+Comma".action = spawn "noctalia" "msg" "settings-toggle";
 
       # Misc noctalia binds
-      "Mod+S".action = spawn "noctalia" "msg" "screenshot-fullscreen";
+      "Mod+S".action = spawn "noctalia" "msg" "screenshot-annotate";
       "Mod+Shift+S".action = spawn "noctalia" "msg" "screenshot-region";
 
       # Volume and brightness control
@@ -207,6 +208,7 @@
     obsidian
     audacity
     kdePackages.okular
+    kdePackages.kdenlive
   ];
 
   xdg.portal = {

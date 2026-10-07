@@ -205,6 +205,7 @@
     godot
     sourcegit
     krita
+    graphite
     obsidian
     audacity
     kdePackages.okular

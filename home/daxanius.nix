@@ -196,7 +196,7 @@
     cmakeCurses
     onlyoffice-desktopeditors
     vlc
-    geogebra
+    geogebra6
     baobab
     vesktop
     oculante

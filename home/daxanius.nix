@@ -200,12 +200,13 @@
     baobab
     vesktop
     oculante
-    tracy
+    # tracy
     unityhub
     godot
     sourcegit
     krita
-    graphite
+    # graphite
+    solaar
     obsidian
     audacity
     kdePackages.okular

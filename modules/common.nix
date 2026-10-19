@@ -49,6 +49,13 @@
     # libsForQt5.qtbase
   ];
 
+  programs.septabee = {
+    enable = true; 
+    wayland-deps = true; # Install wayland only dependencies 
+    version = "latest"; # like [ "latest" "B_T1" "B_T2" ... ]
+    offline = true; # Doesn't require downloading LLVM stuff
+  };
+
   services.wivrn = {
     enable = true;
     openFirewall = true;

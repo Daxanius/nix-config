@@ -49,13 +49,6 @@
     # libsForQt5.qtbase
   ];
 
-  programs.septabee = {
-    enable = true; 
-    wayland-deps = true; # Install wayland only dependencies 
-    version = "latest"; # like [ "latest" "B_T1" "B_T2" ... ]
-    offline = true; # Doesn't require downloading LLVM stuff
-  };
-
   services.wivrn = {
     enable = true;
     openFirewall = true;
@@ -172,6 +165,12 @@
       end
     '';
   };
+ 
+  programs.direnv = {
+    enable = true;
+    enableFishIntegration = true;
+    nix-direnv.enable = true;
+  };
 
   programs.steam = {
     enable = true;
@@ -239,7 +238,6 @@
     binutils
     pulseaudio
     alsa-lib
-    direnv
     qmk
     via
     xterm

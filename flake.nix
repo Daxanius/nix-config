@@ -28,11 +28,6 @@
       url = "github:noctalia-dev/noctalia-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    septabee = {
-      url = "github:Ap6661/septabee-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs = { self, nixpkgs, ... }@inputs:
@@ -43,7 +38,6 @@
         inputs.home-manager.nixosModules.default
         inputs.lanzaboote.nixosModules.lanzaboote
         inputs.niri.nixosModules.niri
-        inputs.septabee.nixosModules.default
 
         ({ pkgs, lib, ... }: {
           environment.systemPackages = [

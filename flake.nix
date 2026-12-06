@@ -28,6 +28,8 @@
       url = "github:noctalia-dev/noctalia-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nixpkgs-blender.url = "github:NixOS/nixpkgs/pull/583448/head";
   };
 
   outputs = { self, nixpkgs, ... }@inputs:

@@ -234,7 +234,7 @@
     brightnessctl
     mangohud
     pipewire
-    bench
+    # bench
     binutils
     pulseaudio
     alsa-lib

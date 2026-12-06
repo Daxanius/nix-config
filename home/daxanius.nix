@@ -182,12 +182,12 @@
     kdePackages.kimageformats  
     kitty # Kitty terminal emulator
     fluffychat
-    discord
     prismlauncher
     hyprpicker
     papirus-icon-theme
-#     bambu-studio
-    blender
+    orca-slicer
+    # blender
+    inputs.nixpkgs-blender.legacyPackages.${pkgs.stdenv.hostPlatform.system}.blender
     jetbrains-toolbox
     obs-studio
     spotify
@@ -198,14 +198,12 @@
     vlc
     geogebra6
     baobab
-    vesktop
     oculante
     # tracy
     unityhub
     godot
     sourcegit
     krita
-    # graphite
     solaar
     obsidian
     audacity

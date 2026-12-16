@@ -200,6 +200,7 @@
     baobab
     oculante
     # tracy
+    vesktop
     unityhub
     godot
     sourcegit

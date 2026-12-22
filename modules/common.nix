@@ -22,6 +22,9 @@
   
   nixpkgs.config.allowUnfree = true;
 
+  # IDFK what this is, something something https://docs.noctalia.dev/luciole/installation/?section=gvfs-for-trash-and-remote-folders#gvfs-for-trash-and-remote-folders
+  services.gvfs.enable = true;
+
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
     lldb
@@ -203,6 +206,17 @@
   security.sudo.extraConfig = ''
     Defaults pwfeedback
   '';
+
+  xdg.portal = {
+    enable = true;
+    extraPortals = [
+      inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+      pkgs.xdg-desktop-portal-gtk
+    ];
+    config.niri = {
+      "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
+    };
+  };
 
   environment.systemPackages = with pkgs; [
     xbacklight

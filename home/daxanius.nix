@@ -8,6 +8,7 @@
 {
   imports = [
     inputs.noctalia.homeModules.default
+    inputs.luciole.homeModules.default
   ];
   
   home.username = "daxanius";
@@ -169,25 +170,25 @@
       theme = "noctalia";
     };
   };
+
+  programs.luciole = {
+    enable = true;
+    settings = {
+      browser = {
+        show_hidden = true;
+      };
+    };
+  };
   
   # The home.packages option allows you to install Nix packages into your
   # environment.
   home.packages = with pkgs; [
-    kdePackages.dolphin # File browser
-    kdePackages.kio-admin
-    kdePackages.ark                    # archive support: zip/tar/etc
-    kdePackages.kio-extras             # network browsing, thumbnails, extra KIO protocols
-    kdePackages.kdegraphics-thumbnailers
-    kdePackages.ffmpegthumbs           # video thumbnails
-    kdePackages.kimageformats  
-    kitty # Kitty terminal emulator
+    kitty
     fluffychat
     prismlauncher
     hyprpicker
     papirus-icon-theme
     orca-slicer
-    # blender
-    inputs.nixpkgs-blender.legacyPackages.${pkgs.stdenv.hostPlatform.system}.blender
     jetbrains-toolbox
     obs-studio
     spotify
@@ -212,18 +213,6 @@
     kdePackages.kdenlive
   ];
 
-  xdg.portal = {
-    enable = true;
-    config.common.default = "*";
-    config.niri = {
-      "org.freedesktop.impl.portal.FileChooser" = [ "kde" ]; # or GTK
-    };
-    
-    extraPortals = with pkgs; [
-      kdePackages.xdg-desktop-portal-kde
-    ];
-  };
-
   xdg.desktopEntries.oculante = {
     name = "Oculante";
     exec = "${pkgs.oculante}/bin/oculante %f";
@@ -234,8 +223,8 @@
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
-      "inode/directory" = "org.kde.dolphin.desktop";
-      "x-scheme-handler/file" = "org.kde.dolphin.desktop";
+      "inode/directory" = "dev.noctalia.luciole.desktop";
+      "x-scheme-handler/file" = "dev.noctalia.luciole.desktop";
 
       "image/png" = "oculante.desktop";
       "image/jpeg" = "oculante.desktop";
